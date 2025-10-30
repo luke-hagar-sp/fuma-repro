@@ -1,0 +1,640 @@
+{
+  "description": "Create a new machine account subtype for a source.",
+  "summary": "Create subtype",
+  "operationId": "createMachineAccountSubtype",
+  "tags": [
+    "Machine Accounts"
+  ],
+  "parameters": [
+    {
+      "in": "path",
+      "name": "sourceId",
+      "required": true,
+      "schema": {
+        "type": "string"
+      },
+      "description": "The ID of the source.",
+      "x-sailpoint-resource-operation-id": "listSources",
+      "examples": {
+        "default": {
+          "value": "6d0458373bec4b4b80460992b76016da"
+        }
+      }
+    },
+    {
+      "name": "X-SailPoint-Experimental",
+      "in": "header",
+      "description": "Use this header to enable this experimental API.",
+      "schema": {
+        "type": "string",
+        "default": true
+      },
+      "required": true,
+      "examples": {
+        "default": {
+          "value": true
+        }
+      }
+    }
+  ],
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "technicalName",
+            "displayName",
+            "description"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Unique identifier for the subtype.",
+              "examples": [
+                "43bdd144-4b17-4fce-a744-17c7fd3e717b"
+              ]
+            },
+            "sourceId": {
+              "type": "string",
+              "format": "uuid",
+              "description": "The ID of the source.",
+              "readOnly": true,
+              "examples": [
+                "6d0458373bec4b4b80460992b76016da"
+              ]
+            },
+            "technicalName": {
+              "type": "string",
+              "description": "Technical name of the subtype.",
+              "examples": [
+                "foo"
+              ]
+            },
+            "displayName": {
+              "type": "string",
+              "description": "Display name of the subtype.",
+              "examples": [
+                "Mr Foo"
+              ]
+            },
+            "description": {
+              "type": "string",
+              "description": "Description of the subtype.",
+              "examples": [
+                "fighters"
+              ]
+            },
+            "created": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Creation timestamp.",
+              "examples": [
+                "2025-07-28T16:13:42.801300Z"
+              ]
+            },
+            "modified": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Last modified timestamp.",
+              "examples": [
+                "2025-07-28T16:13:42.750850Z"
+              ]
+            }
+          }
+        },
+        "examples": {
+          "examples": {
+            "default": {
+              "value": {
+                "value": {
+                  "technicalName": "foo",
+                  "displayName": "Mr Foo",
+                  "description": "fighters"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "201": {
+      "description": "Created machine account subtype.",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "technicalName",
+              "displayName",
+              "description"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "Unique identifier for the subtype.",
+                "examples": [
+                  "43bdd144-4b17-4fce-a744-17c7fd3e717b"
+                ]
+              },
+              "sourceId": {
+                "type": "string",
+                "format": "uuid",
+                "description": "The ID of the source.",
+                "readOnly": true,
+                "examples": [
+                  "6d0458373bec4b4b80460992b76016da"
+                ]
+              },
+              "technicalName": {
+                "type": "string",
+                "description": "Technical name of the subtype.",
+                "examples": [
+                  "foo"
+                ]
+              },
+              "displayName": {
+                "type": "string",
+                "description": "Display name of the subtype.",
+                "examples": [
+                  "Mr Foo"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "description": "Description of the subtype.",
+                "examples": [
+                  "fighters"
+                ]
+              },
+              "created": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Creation timestamp.",
+                "examples": [
+                  "2025-07-28T16:13:42.801300Z"
+                ]
+              },
+              "modified": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Last modified timestamp.",
+                "examples": [
+                  "2025-07-28T16:13:42.750850Z"
+                ]
+              }
+            }
+          },
+          "examples": {
+            "examples": {
+              "default": {
+                "value": {
+                  "value": {
+                    "id": "43bdd144-4b17-4fce-a744-17c7fd3e717b",
+                    "sourceId": "6d0458373bec4b4b80460992b76016da",
+                    "technicalName": "foo",
+                    "displayName": "Mr Foo",
+                    "description": "fighters",
+                    "created": "2025-07-28T16:13:42.801300Z",
+                    "modified": "2025-07-28T16:13:42.750850Z"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "400": {
+      "description": "Client Error - Returned if the request body is invalid.",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "title": "Error Response Dto",
+            "properties": {
+              "detailCode": {
+                "type": "string",
+                "description": "Fine-grained error code providing more detail of the error.",
+                "examples": [
+                  "400.1 Bad Request Content"
+                ]
+              },
+              "trackingId": {
+                "type": "string",
+                "description": "Unique tracking id for the error.",
+                "examples": [
+                  "e7eab60924f64aa284175b9fa3309599"
+                ]
+              },
+              "messages": {
+                "type": "array",
+                "description": "Generic localized reason for error",
+                "items": {
+                  "type": "object",
+                  "title": "Error Message Dto",
+                  "properties": {
+                    "locale": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "The locale for the message text, a BCP 47 language tag.",
+                      "examples": [
+                        "en-US"
+                      ]
+                    },
+                    "localeOrigin": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "DEFAULT",
+                        "REQUEST",
+                        null
+                      ],
+                      "description": "An indicator of how the locale was selected. *DEFAULT* means the locale is the system default. *REQUEST* means the locale was selected from the request context (i.e., best match based on the *Accept-Language* header). Additional values may be added in the future without notice.",
+                      "examples": {
+                        "default": {
+                          "value": "DEFAULT"
+                        }
+                      }
+                    },
+                    "text": {
+                      "type": "string",
+                      "description": "Actual text of the error message in the indicated locale.",
+                      "examples": [
+                        "The request was syntactically correct but its content is semantically invalid."
+                      ]
+                    }
+                  }
+                }
+              },
+              "causes": {
+                "type": "array",
+                "description": "Plain-text descriptive reasons to provide additional detail to the text provided in the messages field",
+                "items": {
+                  "type": "object",
+                  "title": "Error Message Dto",
+                  "properties": {
+                    "locale": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "The locale for the message text, a BCP 47 language tag.",
+                      "examples": [
+                        "en-US"
+                      ]
+                    },
+                    "localeOrigin": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "DEFAULT",
+                        "REQUEST",
+                        null
+                      ],
+                      "description": "An indicator of how the locale was selected. *DEFAULT* means the locale is the system default. *REQUEST* means the locale was selected from the request context (i.e., best match based on the *Accept-Language* header). Additional values may be added in the future without notice.",
+                      "examples": {
+                        "default": {
+                          "value": "DEFAULT"
+                        }
+                      }
+                    },
+                    "text": {
+                      "type": "string",
+                      "description": "Actual text of the error message in the indicated locale.",
+                      "examples": [
+                        "The request was syntactically correct but its content is semantically invalid."
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "401": {
+      "description": "Unauthorized - Returned if there is no authorization header, or if the JWT token is expired.",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "description": "A message describing the error",
+                "examples": [
+                  "JWT validation failed: JWT is expired"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "403": {
+      "description": "Forbidden - Returned if the user you are running as, doesn't have access to this end-point.",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "title": "Error Response Dto",
+            "properties": {
+              "detailCode": {
+                "type": "string",
+                "description": "Fine-grained error code providing more detail of the error.",
+                "examples": [
+                  "400.1 Bad Request Content"
+                ]
+              },
+              "trackingId": {
+                "type": "string",
+                "description": "Unique tracking id for the error.",
+                "examples": [
+                  "e7eab60924f64aa284175b9fa3309599"
+                ]
+              },
+              "messages": {
+                "type": "array",
+                "description": "Generic localized reason for error",
+                "items": {
+                  "type": "object",
+                  "title": "Error Message Dto",
+                  "properties": {
+                    "locale": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "The locale for the message text, a BCP 47 language tag.",
+                      "examples": [
+                        "en-US"
+                      ]
+                    },
+                    "localeOrigin": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "DEFAULT",
+                        "REQUEST",
+                        null
+                      ],
+                      "description": "An indicator of how the locale was selected. *DEFAULT* means the locale is the system default. *REQUEST* means the locale was selected from the request context (i.e., best match based on the *Accept-Language* header). Additional values may be added in the future without notice.",
+                      "examples": {
+                        "default": {
+                          "value": "DEFAULT"
+                        }
+                      }
+                    },
+                    "text": {
+                      "type": "string",
+                      "description": "Actual text of the error message in the indicated locale.",
+                      "examples": [
+                        "The request was syntactically correct but its content is semantically invalid."
+                      ]
+                    }
+                  }
+                }
+              },
+              "causes": {
+                "type": "array",
+                "description": "Plain-text descriptive reasons to provide additional detail to the text provided in the messages field",
+                "items": {
+                  "type": "object",
+                  "title": "Error Message Dto",
+                  "properties": {
+                    "locale": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "The locale for the message text, a BCP 47 language tag.",
+                      "examples": [
+                        "en-US"
+                      ]
+                    },
+                    "localeOrigin": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "DEFAULT",
+                        "REQUEST",
+                        null
+                      ],
+                      "description": "An indicator of how the locale was selected. *DEFAULT* means the locale is the system default. *REQUEST* means the locale was selected from the request context (i.e., best match based on the *Accept-Language* header). Additional values may be added in the future without notice.",
+                      "examples": {
+                        "default": {
+                          "value": "DEFAULT"
+                        }
+                      }
+                    },
+                    "text": {
+                      "type": "string",
+                      "description": "Actual text of the error message in the indicated locale.",
+                      "examples": [
+                        "The request was syntactically correct but its content is semantically invalid."
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "examples": {
+            "403": {
+              "summary": "An example of a 403 response object",
+              "value": {
+                "detailCode": "403 Forbidden",
+                "trackingId": "b21b1f7ce4da4d639f2c62a57171b427",
+                "messages": [
+                  {
+                    "locale": "en-US",
+                    "localeOrigin": "DEFAULT",
+                    "text": "The server understood the request but refuses to authorize it."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "429": {
+      "description": "Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again.",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "description": "A message describing the error",
+                "examples": [
+                  " Rate Limit Exceeded "
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "500": {
+      "description": "Internal Server Error - Returned if there is an unexpected error.",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "title": "Error Response Dto",
+            "properties": {
+              "detailCode": {
+                "type": "string",
+                "description": "Fine-grained error code providing more detail of the error.",
+                "examples": [
+                  "400.1 Bad Request Content"
+                ]
+              },
+              "trackingId": {
+                "type": "string",
+                "description": "Unique tracking id for the error.",
+                "examples": [
+                  "e7eab60924f64aa284175b9fa3309599"
+                ]
+              },
+              "messages": {
+                "type": "array",
+                "description": "Generic localized reason for error",
+                "items": {
+                  "type": "object",
+                  "title": "Error Message Dto",
+                  "properties": {
+                    "locale": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "The locale for the message text, a BCP 47 language tag.",
+                      "examples": [
+                        "en-US"
+                      ]
+                    },
+                    "localeOrigin": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "DEFAULT",
+                        "REQUEST",
+                        null
+                      ],
+                      "description": "An indicator of how the locale was selected. *DEFAULT* means the locale is the system default. *REQUEST* means the locale was selected from the request context (i.e., best match based on the *Accept-Language* header). Additional values may be added in the future without notice.",
+                      "examples": {
+                        "default": {
+                          "value": "DEFAULT"
+                        }
+                      }
+                    },
+                    "text": {
+                      "type": "string",
+                      "description": "Actual text of the error message in the indicated locale.",
+                      "examples": [
+                        "The request was syntactically correct but its content is semantically invalid."
+                      ]
+                    }
+                  }
+                }
+              },
+              "causes": {
+                "type": "array",
+                "description": "Plain-text descriptive reasons to provide additional detail to the text provided in the messages field",
+                "items": {
+                  "type": "object",
+                  "title": "Error Message Dto",
+                  "properties": {
+                    "locale": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "The locale for the message text, a BCP 47 language tag.",
+                      "examples": [
+                        "en-US"
+                      ]
+                    },
+                    "localeOrigin": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "DEFAULT",
+                        "REQUEST",
+                        null
+                      ],
+                      "description": "An indicator of how the locale was selected. *DEFAULT* means the locale is the system default. *REQUEST* means the locale was selected from the request context (i.e., best match based on the *Accept-Language* header). Additional values may be added in the future without notice.",
+                      "examples": {
+                        "default": {
+                          "value": "DEFAULT"
+                        }
+                      }
+                    },
+                    "text": {
+                      "type": "string",
+                      "description": "Actual text of the error message in the indicated locale.",
+                      "examples": [
+                        "The request was syntactically correct but its content is semantically invalid."
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "examples": {
+            "500": {
+              "summary": "An example of a 500 response object",
+              "value": {
+                "detailCode": "500.0 Internal Fault",
+                "trackingId": "b21b1f7ce4da4d639f2c62a57171b427",
+                "messages": [
+                  {
+                    "locale": "en-US",
+                    "localeOrigin": "DEFAULT",
+                    "text": "An internal fault occurred."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "userAuth": [
+        "idn:sources:manage"
+      ]
+    }
+  ],
+  "x-sailpoint-userLevels": [
+    "ORG_ADMIN",
+    "SOURCE_ADMIN",
+    "SOURCE_SUBADMIN"
+  ],
+  "method": "POST"
+}

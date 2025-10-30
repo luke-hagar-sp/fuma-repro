@@ -1,0 +1,1 @@
+"export interface Response {\n  [k: string]: unknown;\n}\n"
